@@ -1,0 +1,234 @@
+-- 🎮 THE OZ PROJECT EXTENSION 1 (CYAN THEME + RAINBOW BORDERS)
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+if PlayerGui:FindFirstChild("KingOs_Opera_Final") then
+    PlayerGui.KingOs_Opera_Final:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui", PlayerGui)
+ScreenGui.Name = "KingOs_Opera_Final"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.DisplayOrder = 100
+
+-- 🎹 BOTÓN MINIMIZADO
+local MinIcon = Instance.new("TextButton", ScreenGui)
+MinIcon.Size = UDim2.new(0,55,0,55)
+MinIcon.Position = UDim2.new(0.02,0,0.4,0)
+MinIcon.Text = "🎹"
+MinIcon.TextScaled = true
+MinIcon.BackgroundColor3 = Color3.fromRGB(30,30,30)
+MinIcon.TextColor3 = Color3.fromRGB(0, 255, 255) -- Cian
+MinIcon.Visible = false
+MinIcon.BorderSizePixel = 2
+MinIcon.BorderColor3 = Color3.fromRGB(0, 255, 255)
+
+-- 🖥️ MONITOR
+local Monitor = Instance.new("Frame", ScreenGui)
+Monitor.Size = UDim2.new(0,700,0,500)
+Monitor.Position = UDim2.new(0.5,-350,0.5,-250)
+Monitor.BackgroundColor3 = Color3.fromRGB(10,10,10)
+Monitor.BorderSizePixel = 4
+Monitor.BorderColor3 = Color3.fromRGB(255, 255, 0)
+Monitor.Active = true
+
+-- 🔝 BARRA SUPERIOR (AHORA CIAN)
+local TopBar = Instance.new("Frame", Monitor)
+TopBar.Size = UDim2.new(1,0,0,35)
+TopBar.BackgroundColor3 = Color3.fromRGB(0, 50, 50) -- Fondo Cian oscuro
+TopBar.BorderSizePixel = 0
+
+local ControlIcon = Instance.new("TextLabel", TopBar)
+ControlIcon.Size = UDim2.new(0,40,1,0)
+ControlIcon.Text = "🎮"
+ControlIcon.TextScaled = true
+ControlIcon.BackgroundTransparency = 1
+ControlIcon.TextColor3 = Color3.fromRGB(0, 255, 255) -- Icono Cian
+
+local MinBtn = Instance.new("TextButton", TopBar)
+MinBtn.Size = UDim2.new(0,35,1,0)
+MinBtn.Position = UDim2.new(1,-70,0,0)
+MinBtn.Text = "—"
+MinBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 80)
+MinBtn.BorderSizePixel = 0
+
+local CloseBtn = Instance.new("TextButton", TopBar)
+CloseBtn.Size = UDim2.new(0,35,1,0)
+CloseBtn.Position = UDim2.new(1,-35,0,0)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+
+-- 🌈 TÍTULO CIAN
+local NeonTitle = Instance.new("TextLabel", Monitor)
+NeonTitle.Name = "NeonTitle"
+NeonTitle.Size = UDim2.new(0, 300, 0, 30)
+NeonTitle.Position = UDim2.new(1, -310, 0, 40)
+NeonTitle.BackgroundTransparency = 1
+NeonTitle.Text = "The Oz Project Extension 1"
+NeonTitle.TextSize = 18
+NeonTitle.Font = Enum.Font.Code
+NeonTitle.TextColor3 = Color3.fromRGB(0, 255, 255)
+NeonTitle.TextXAlignment = Enum.TextXAlignment.Right
+
+-- ✨ POWERED BY KING OS (AHORA CIAN)
+local PoweredBy = Instance.new("TextLabel", Monitor)
+PoweredBy.Size = UDim2.new(0, 150, 0, 20)
+PoweredBy.Position = UDim2.new(0, 10, 0, 40)
+PoweredBy.BackgroundTransparency = 1
+PoweredBy.TextColor3 = Color3.fromRGB(0, 255, 255) -- Cian
+PoweredBy.Text = "Powered by KING OS"
+PoweredBy.TextSize = 14
+PoweredBy.Font = Enum.Font.Code
+PoweredBy.TextXAlignment = Enum.TextXAlignment.Left
+
+-- 📱 BOTONES MODO
+local MobileBtn = Instance.new("TextButton", Monitor)
+MobileBtn.Size = UDim2.new(0,100,0,30)
+MobileBtn.Position = UDim2.new(0,20,0,70)
+MobileBtn.Text = "🤳 Celular"
+MobileBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MobileBtn.BackgroundColor3 = Color3.fromRGB(0, 60, 60)
+MobileBtn.TextScaled = true
+
+local TabletBtn = Instance.new("TextButton", Monitor)
+TabletBtn.Size = UDim2.new(0,100,0,30)
+TabletBtn.Position = UDim2.new(0,130,0,70)
+TabletBtn.Text = "📱 Tablet"
+TabletBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+TabletBtn.BackgroundColor3 = Color3.fromRGB(0, 60, 60)
+TabletBtn.TextScaled = true
+
+-- ✨ LÓGICA RAINBOW INTERFAZ
+local colors = {
+    Color3.fromRGB(255, 255, 0), -- Amarillo
+    Color3.fromRGB(0, 0, 255),   -- Azul
+    Color3.fromRGB(0, 255, 255)  -- Cian
+}
+
+local borderObjects = {Monitor}
+
+task.spawn(function()
+    local i = 1
+    while true do
+        local nextI = i + 1
+        if nextI > #colors then nextI = 1 end
+        local targetColor = colors[nextI]
+        for _, obj in ipairs(borderObjects) do
+            TweenService:Create(obj, TweenInfo.new(3, Enum.EasingStyle.Linear), {BorderColor3 = targetColor}):Play()
+        end
+        wait(3)
+        i = nextI
+    end
+end)
+
+-- 🟢 BIENVENIDO USUARIO
+local WelcomeLabel = Instance.new("TextLabel", Monitor)
+WelcomeLabel.Size = UDim2.new(0,180,0,25)
+WelcomeLabel.Position = UDim2.new(0,20,0,105)
+WelcomeLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+WelcomeLabel.TextColor3 = Color3.fromRGB(0, 0, 0)
+WelcomeLabel.Text = "BIENVENIDO USUARIO..."
+WelcomeLabel.TextSize = 14
+WelcomeLabel.Font = Enum.Font.SourceSansBold
+WelcomeLabel.Visible = false
+
+-- ⌨️ LOGIN
+local CodeBox = Instance.new("TextBox", Monitor)
+CodeBox.Size = UDim2.new(0, 250, 0, 50)
+CodeBox.Position = UDim2.new(0.5, -125, 0.5, -25)
+CodeBox.BackgroundColor3 = Color3.fromRGB(20,20,20)
+CodeBox.TextColor3 = Color3.fromRGB(255,255,255)
+CodeBox.PlaceholderText = "INGRESA CÓDIGO"
+CodeBox.TextSize = 22
+CodeBox.BorderColor3 = Color3.fromRGB(0, 255, 255)
+
+-- 📁 CARPETAS
+local folders = {}
+local function createFolder(text, link)
+    local btn = Instance.new("TextButton", Monitor)
+    btn.Size = UDim2.new(0,160,0,90)
+    btn.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Text = text
+    btn.TextScaled = true
+    btn.BorderSizePixel = 2
+    btn.Visible = false
+    btn.MouseButton1Click:Connect(function()
+        pcall(function() loadstring(game:HttpGet(link))() end)
+    end)
+    table.insert(folders, btn)
+    table.insert(borderObjects, btn)
+    return btn
+end
+
+local scripts = {
+    {"💎 Diamante", "https://pastebin.com/raw/KjwVYLt6"},
+    {"🔥 Fuego", "https://raw.githubusercontent.com/noodle1906174-ops/King-Os-Project-Fire-Edition-Main-Script/refs/heads/main/King%20Os%20Project%20Fire%20script%20Main%20Script"},
+    {"⚡ Glitch", "https://pastebin.com/raw/ENTttxp0"},
+    {"🌸 Primavera", "https://pastebin.com/raw/8E73Mz3j"},
+    {"❄️ Hielo", "https://pastebin.com/raw/8E73Mz3j"},
+    {"🐰 Pascua", "https://pastebin.com/raw/hsPBhLAV"},
+    {"👑 Rayfield", "https://pastebin.com/raw/vFp3RJiS"}
+}
+
+for _, data in ipairs(scripts) do createFolder(data[1], data[2]) end
+
+-- 📱 ACOMODO
+local function updateLayout(isMobile)
+    if isMobile then
+        Monitor.Size = UDim2.new(0,360,0,450)
+        NeonTitle.Position = UDim2.new(1, -260, 0, 40)
+        local x, y = 25, 140
+        for i, f in ipairs(folders) do
+            f.Size = UDim2.new(0,145,0,60)
+            f.Position = UDim2.new(0, x, 0, y)
+            if i % 2 == 0 then x = 25 y = y + 65 else x = 185 end
+        end
+    else
+        Monitor.Size = UDim2.new(0,700,0,500)
+        NeonTitle.Position = UDim2.new(1, -310, 0, 40)
+        local x, y = 40, 150
+        for i, f in ipairs(folders) do
+            f.Size = UDim2.new(0,160,0,80)
+            f.Position = UDim2.new(0, x, 0, y)
+            x = x + 220
+            if x > 500 then x = 40 y = y + 100 end
+        end
+    end
+end
+
+-- 🔐 LOGIN
+CodeBox.FocusLost:Connect(function(enter)
+    if enter and (CodeBox.Text == "000" or CodeBox.Text == "incorrecta") then
+        WelcomeLabel.Visible = true
+        CodeBox.Visible = false
+        for _, folder in ipairs(folders) do folder.Visible = true end
+        updateLayout(false)
+    end
+end)
+
+-- 🎯 DRAG & CONTROLES
+local dragToggle, dragStart, startPos
+TopBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragToggle = true dragStart = input.Position startPos = Monitor.Position
+    end
+end)
+UIS.InputChanged:Connect(function(input)
+    if dragToggle and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        Monitor.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + (input.Position - dragStart).X, startPos.Y.Scale, startPos.Y.Offset + (input.Position - dragStart).Y)
+    end
+end)
+TopBar.InputEnded:Connect(function() dragToggle = false end)
+
+MinBtn.MouseButton1Click:Connect(function() Monitor.Visible = false MinIcon.Visible = true end)
+MinIcon.MouseButton1Click:Connect(function() Monitor.Visible = true MinIcon.Visible = false end)
+CloseBtn.MouseButton1Click:Connect(function() ScreenGui:Destroy() end)
+MobileBtn.MouseButton1Click:Connect(function() updateLayout(true) end)
+TabletBtn.MouseButton1Click:Connect(function() updateLayout(false) end)
